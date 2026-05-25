@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Da Enzo — Carte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:       #0f0d0b;
+      --surface:  #181410;
+      --card:     #1e1a16;
+      --border:   rgba(255,255,255,0.08);
+      --border-h: rgba(255,255,255,0.16);
+      --cream:    #f5f0e8;
+      --muted:    rgba(245,240,232,0.45);
+      --tomato:   #c94a1f;
+      --tomato-l: #e06040;
+      --gold:     #c8a96e;
+      --green:    #4a7c59;
+      --r: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 60%, rgba(201,74,31,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 40% at 80% 20%, rgba(200,169,110,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.025) 39px, rgba(255,255,255,0.025) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.025) 39px, rgba(255,255,255,0.025) 40px);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(200,169,110,0.3);
+      border-radius: 20px;
+      padding: 6px 16px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    .hero-badge span { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); display: inline-block; }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(64px, 12vw, 120px);
+      font-weight: 400;
+      letter-spacing: -1px;
+      line-height: 0.9;
+      color: var(--cream);
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--tomato-l);
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 2rem auto;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-info {
+      display: flex;
+      gap: 2rem;
+      font-size: 13px;
+      color: var(--muted);
+      animation: fadeUp 0.8s 0.4s ease both;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-info span { display: flex; align-items: center; gap: 6px; }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: inline-block;
+      padding: 14px 32px;
+      border: 1px solid var(--tomato);
+      border-radius: var(--r);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+      animation: fadeUp 0.8s 0.5s ease both;
+    }
+
+    .hero-cta:hover { background: var(--tomato); }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 1s 0.8s ease both;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 32px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15,13,11,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: var(--cream);
+    }
+
+    .nav-logo em { font-style: italic; color: var(--tomato-l); }
+
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+    }
+
+    .nav-tab {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: 'Jost', sans-serif;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-tab:hover { color: var(--cream); }
+    .nav-tab.active { color: var(--cream); background: rgba(255,255,255,0.07); }
+
+    /* ── MENU SECTIONS ── */
+    .menu {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+
+    .section { display: none; }
+    .section.visible { display: block; }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 400;
+      color: var(--cream);
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ── PIZZA GRID ── */
+    .pizza-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .pizza-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px 22px;
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s;
+      cursor: default;
+    }
+
+    .pizza-card:hover {
+      border-color: var(--border-h);
+      transform: translateY(-2px);
+    }
+
+    .pizza-card.featured {
+      border-color: rgba(200,169,110,0.3);
+    }
+
+    .pizza-card.featured::before {
+      content: 'Spécialité';
+      position: absolute;
+      top: -1px;
+      right: 16px;
+      background: var(--gold);
+      color: #1a1200;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .pizza-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .pizza-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; color: var(--cream); line-height: 1.2; }
+    .pizza-price { font-size: 16px; font-weight: 500; color: var(--tomato-l); white-space: nowrap; flex-shrink: 0; }
+    .pizza-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    .pizza-badges { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+
+    .b-veg { background: rgba(74,124,89,0.2); color: #7ec99a; border: 1px solid rgba(74,124,89,0.3); }
+    .b-hot { background: rgba(201,74,31,0.2); color: var(--tomato-l); border: 1px solid rgba(201,74,31,0.3); }
+    .b-new { background: rgba(200,169,110,0.12); color: var(--gold); border: 1px solid rgba(200,169,110,0.25); }
+
+    /* ── LIST ITEMS ── */
+    .item-list { display: flex; flex-direction: column; }
+
+    .item-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-row:last-child { border-bottom: none; }
+
+    .item-left { flex: 1; }
+    .item-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; color: var(--cream); margin-bottom: 4px; }
+    .item-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .item-price { font-size: 15px; color: var(--tomato-l); white-space: nowrap; font-weight: 500; padding-top: 3px; }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo em { font-style: italic; color: var(--tomato-l); }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .footer-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 1.5rem 0;
+    }
+
+    .footer-dots span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--border-h);
+    }
+
+    .footer-dots span:nth-child(2) { background: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.2); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .nav-tabs { gap: 0; }
+      .nav-tab { padding: 6px 10px; font-size: 12px; }
+      .pizza-grid { grid-template-columns: 1fr; }
+      .hero-info { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <p class="hero-badge"><span></span> Naples · Depuis 1987 <span></span></p>
+  <h1 class="hero-name">Da <em>Enzo</em></h1>
+  <p class="hero-sub">Pizzeria napolitaine — four à bois</p>
+  <div class="hero-divider"></div>
+  <div class="hero-info">
+    <span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Mar – Dim &nbsp;12h–14h30 · 19h–22h30
+    </span>
+    <span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      12 rue de la Paix, 75001 Paris
+    </span>
+    <span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+      01 23 45 67 89
+    </span>
+  </div>
+  <a href="#menu" class="hero-cta">Voir la carte</a>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Défiler</span>
+  </div>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="nav" id="menu">
+  <div class="nav-inner">
+    <div class="nav-logo">Da <em>Enzo</em></div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="show('pizzas', this)">Pizzas</button>
+      <button class="nav-tab" onclick="show('entrees', this)">Entrées</button>
+      <button class="nav-tab" onclick="show('desserts', this)">Desserts</button>
+      <button class="nav-tab" onclick="show('boissons', this)">Boissons</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MENU -->
+<main class="menu">
+
+  <!-- PIZZAS -->
+  <div id="pizzas" class="section visible">
+    <div class="section-header">
+      <p class="section-eyebrow">Cuites au four à bois</p>
+      <h2 class="section-title">Nos pizzas</h2>
+      <p class="section-note">Pâte fermentée 48h, tomate San Marzano DOP, fior di latte de Campanie</p>
+    </div>
+    <div class="pizza-grid">
+
+      <div class="pizza-card">
+        <div class="pizza-header"><span class="pizza-name">Margherita</span><span class="pizza-price">11 €</span></div>
+        <p class="pizza-desc">Sauce tomate San Marzano, fior di latte, basilic frais, huile d'olive</p>
+        <div class="pizza-badges"><span class="badge b-veg">Végétarien</span></div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-header"><span class="pizza-name">Bufala</span><span class="pizza-price">14 €</span></div>
+        <p class="pizza-desc">Sauce tomate, mozzarella di bufala DOP, roquette, tomates cerises, basilic</p>
+        <div class="pizza-badges"><span class="badge b-new">Nouveauté</span><span class="badge b-veg">Végétarien</span></div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-header"><span class="pizza-name">Diavola</span><span class="pizza-price">13 €</span></div>
+        <p class="pizza-desc">Sauce tomate, fior di latte, salami piquant Calabrese, piment, câpres</p>
+        <div class="pizza-badges"><span class="badge b-hot">Épicé</span></div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-header"><span class="pizza-name">Quattro formaggi</span><span class="pizza-price">14 €</span></div>
+        <p class="pizza-desc">Fior di latte, gorgonzola dolce, parmesan 24 mois, provolone fumé</p>
+        <div class="pizza-badges"><span class="badge b-veg">Végétarien</span></div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-header"><span class="pizza-name">Prosciutto e funghi</span><span class="pizza-price">14 €</span></div>
+        <p class="pizza-desc">Sauce tomate, fior di latte, jambon cuit, champignons de Paris, origan</p>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-header"><span class="pizza-name">Salsiccia</span><span class="pizza-price">15 €</span></div>
+        <p class="pizza-desc">Sauce tomate, fior di latte, saucisse napolitaine, poivrons rôtis, olive noire</p>
+      </div>
+
+      <div class="pizza-card featured">
+        <div class="pizza-header"><span class="pizza-name">Truffe &amp; burrata</span><span class="pizza-price">17 €</span></div>
+        <p class="pizza-desc">Base crème, burrata entière, huile de truffe noire, copeaux de truffe, roquette</p>
+        <div class="pizza-badges"><span class="badge b-new">Chef</span><span class="badge b-veg">Végétarien</span></div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-header"><span class="pizza-name">Marinara</span><span class="pizza-price">10 €</span></div>
+        <p class="pizza-desc">Sauce tomate, ail, origan, huile d'olive extra vierge — sans fromage</p>
+        <div class="pizza-badges"><span class="badge b-veg">Vegan</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ENTRÉES -->
+  <div id="entrees" class="section">
+    <div class="section-header">
+      <p class="section-eyebrow">Pour commencer</p>
+      <h2 class="section-title">Entrées &amp; antipasti</h2>
+      <p class="section-note">Produits frais sélectionnés chaque matin au marché</p>
+    </div>
+    <div class="item-list">
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Bruschetta al pomodoro</p>
+          <p class="item-desc">Pain grillé au four à bois, tomates fraîches, ail, basilic, huile d'olive extra vierge</p>
+        </div>
+        <span class="item-price">6 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Burrata e prosciutto</p>
+          <p class="item-desc">Burrata crémeuse, jambon de Parme 18 mois, roquette, vinaigre balsamique de Modène</p>
+        </div>
+        <span class="item-price">12 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Arancini (×3)</p>
+          <p class="item-desc">Boulettes de riz siciliennes farcies à la viande et au pecorino, sauce arrabiata maison</p>
+        </div>
+        <span class="item-price">9 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Salade caprese</p>
+          <p class="item-desc">Tomates cœur de bœuf, mozzarella di bufala, basilic, huile d'olive, sel de Sicile</p>
+        </div>
+        <span class="item-price">10 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Carpaccio di manzo</p>
+          <p class="item-desc">Bœuf cru finement tranché, parmesan, roquette, câpres, citron, huile truffée</p>
+        </div>
+        <span class="item-price">14 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Focaccia maison</p>
+          <p class="item-desc">Focaccia pugliese moelleuse, fleur de sel, romarin, huile d'olive</p>
+        </div>
+        <span class="item-price">5 €</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <div id="desserts" class="section">
+    <div class="section-header">
+      <p class="section-eyebrow">Pour finir</p>
+      <h2 class="section-title">Dolci</h2>
+      <p class="section-note">Desserts faits maison chaque jour par notre pasticciere</p>
+    </div>
+    <div class="item-list">
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Tiramisu maison</p>
+          <p class="item-desc">Recette traditionnelle au mascarpone, café espresso Illy, cacao amer de Sicile</p>
+        </div>
+        <span class="item-price">7 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Panna cotta</p>
+          <p class="item-desc">Vanille de Madagascar, coulis de framboises fraîches, menthe</p>
+        </div>
+        <span class="item-price">6 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Cannoli siciliens (×2)</p>
+          <p class="item-desc">Ricotta fraîche, zestes d'orange confits, éclats de pistaches de Bronte</p>
+        </div>
+        <span class="item-price">7 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Gelato artigianale</p>
+          <p class="item-desc">2 boules au choix — vanille bourbon, pistache, citron, chocolat noir 70%, stracciatella</p>
+        </div>
+        <span class="item-price">5 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Tartufino al cioccolato</p>
+          <p class="item-desc">Fondant au chocolat noir 72%, cœur coulant au praliné, glace vanille</p>
+        </div>
+        <span class="item-price">8 €</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOISSONS -->
+  <div id="boissons" class="section">
+    <div class="section-header">
+      <p class="section-eyebrow">À boire</p>
+      <h2 class="section-title">Boissons &amp; vins</h2>
+      <p class="section-note">Sélection de vins italiens, bières artisanales et softs</p>
+    </div>
+    <div class="item-list">
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Eau minérale</p>
+          <p class="item-desc">Plate ou gazeuse · 50cl</p>
+        </div>
+        <span class="item-price">3 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Limonade sicilienne</p>
+          <p class="item-desc">Citrons de Sicile, eau gazeuse, sucre de canne, menthe fraîche</p>
+        </div>
+        <span class="item-price">4 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Bière Peroni Nastro Azzurro</p>
+          <p class="item-desc">33cl, blonde — légère et fraîche</p>
+        </div>
+        <span class="item-price">4,50 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Chianti Classico — Toscane</p>
+          <p class="item-desc">Verre 15cl &nbsp;·&nbsp; Carafe 50cl &nbsp;·&nbsp; Bouteille 75cl</p>
+        </div>
+        <span class="item-price">6 · 16 · 28 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Pinot Grigio — Frioul</p>
+          <p class="item-desc">Verre 15cl &nbsp;·&nbsp; Carafe 50cl &nbsp;·&nbsp; Bouteille 75cl</p>
+        </div>
+        <span class="item-price">5 · 14 · 24 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Prosecco DOC</p>
+          <p class="item-desc">Coupe 12cl &nbsp;·&nbsp; Bouteille 75cl</p>
+        </div>
+        <span class="item-price">6 · 28 €</span>
+      </div>
+      <div class="item-row">
+        <div class="item-left">
+          <p class="item-name">Espresso &amp; café</p>
+          <p class="item-desc">Café Illy — simple, double, noisette, cappuccino</p>
+        </div>
+        <span class="item-price">2,50 €</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer">
+    <div class="footer-dots"><span></span><span></span><span></span></div>
+    <p class="footer-logo">Da <em>Enzo</em></p>
+    <p class="footer-note">
+      12 rue de la Paix · 75001 Paris &nbsp;—&nbsp; 01 23 45 67 89<br>
+      Mardi au dimanche · 12h–14h30 &amp; 19h–22h30<br><br>
+      Tous nos produits sont frais. Allergènes disponibles sur demande.<br>
+      Prix TTC, service compris.
+    </p>
+    <div class="footer-dots" style="margin-top:1.5rem"><span></span><span></span><span></span></div>
+  </div>
+</footer>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

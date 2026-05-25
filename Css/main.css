@@ -1,0 +1,155 @@
+/* Thème sombre général */
+body {
+    background-color: #1c1b1b !important;
+    color: #f8f9fa;
+    text-decoration: none !important;
+
+}
+
+h3 {
+    color: #a259ff !important;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 5%;
+    font-size: 250%;
+
+}
+
+
+a {
+    text-decoration: none !important;
+}
+
+/* Navbar et liens */
+
+.navbar-violet a:hover::after,
+.navbar-violet a.active::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+a.btn-link {
+    color: #a259ff !important;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+a.btn-link {
+    color: #a259ff !important;
+    font-weight: 500;
+    transition: color 0.2s;
+    border: 2px solid #7c3aed;
+    /* Ajoute une bordure violette foncée */
+    border-radius: 0.4rem;
+    padding: 0.4rem 1.2rem;
+    background: transparent;
+    margin: 0 0.3rem;
+}
+
+a.btn-link:hover,
+a.btn-link.active {
+    color: #fff !important;
+    background-color: #a259ff !important;
+    border-color: #7c3aed !important;
+    /* Bordure reste foncée au hover */
+    border-radius: 0.4rem;
+}
+
+/* Boutons violets Bootstrap */
+.btn-violet,
+.btn-primary {
+    background-color: #a259ff;
+    border-color: #a259ff;
+    color: #fff;
+}
+
+.btn-violet:hover,
+.btn-primary:hover {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+    color: #fff;
+}
+
+/* Bandeau menu violet en haut */
+.navbar-violet {
+    width: 100%;
+    background: #a259ff;
+    padding: 1rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-violet .nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 3rem; /* reduced from a large fixed value to a responsive-friendly gap */
+}
+
+@media (max-width: 900px) {
+    .navbar-violet .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: flex-end; }
+    .navbar-violet { padding: 0.5rem 0; }
+}
+
+@media (max-width: 480px) {
+    .navbar-violet .nav-links { display: none; }
+}
+
+.navbar-violet a {
+    color: #fff !important;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: color 0.2s;
+}
+
+.navbar-violet a:hover,
+.navbar-violet a.active {
+    color: #1c1b1b !important;
+    text-decoration: underline !important;
+}
+
+.cercle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #333;
+}
+
+/* Veille technologique */
+.veille-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1rem;
+    padding: 1.6rem;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.veille-card p {
+    color: #e5e7eb;
+    line-height: 1.65;
+}
+
+.veille-card a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.65rem 1rem;
+    color: #a259ff;
+    font-weight: 600;
+    text-decoration: none;
+    background: rgba(162, 89, 255, 0.12);
+    border: 1px solid rgba(162, 89, 255, 0.3);
+    border-radius: 0.75rem;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.veille-card a:hover {
+    color: #fff;
+    background: #a259ff;
+    border-color: #a259ff;
+    transform: translateY(-1px);
+}
